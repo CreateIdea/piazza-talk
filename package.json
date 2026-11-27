@@ -1,0 +1,1 @@
+{ "name": "piazza-talk", "private": true, "type": "module", "scripts": { "vectors": "node tools/build-vectors.mjs", "eval": "node tools/eval.mjs" }, "devDependencies": { "@huggingface/transformers": "3.7.6" } }

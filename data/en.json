@@ -1,0 +1,610 @@
+{
+  "lang": "en",
+  "name": "English",
+  "speech": "en-GB",
+  "signs": {
+    "cafe": "CAFÉ",
+    "shop": "ROSA FURNITURE",
+    "station": "STATION"
+  },
+  "lines": {
+    "notUnderstood": [
+      "Sorry, I didn't catch that. Could you say it again?",
+      "Perdona, no te he entendido. ¿Puedes repetirlo?"
+    ],
+    "wrongLanguage": [
+      "In English, please!",
+      "¡En español, por favor!"
+    ],
+    "tryThis": [
+      "Try saying:",
+      "Prueba a decir:"
+    ],
+    "redirect": [
+      "For that you need to ask {npc}, {where}.",
+      "Para eso tienes que preguntar a {npc}, {where}."
+    ],
+    "noPending": [
+      "Yes? Go ahead.",
+      "¿Sí? Dime."
+    ],
+    "time": [
+      "at {time}",
+      "a las {time}"
+    ]
+  },
+  "common": {
+    "how_are_you": [
+      "I'm fine, thanks! And you?",
+      "¡Bien, gracias! ¿Y tú?"
+    ],
+    "ask_name": [
+      "My name is {name}. Nice to meet you!",
+      "Me llamo {name}. ¡Encantado!"
+    ],
+    "thanks": [
+      "You're welcome!",
+      "¡De nada!"
+    ],
+    "bye": [
+      "Bye, see you soon!",
+      "¡Adiós, hasta pronto!"
+    ],
+    "help": [
+      "No problem. I'll speak slowly. You could ask me, for example:",
+      "No pasa nada. Hablo despacio. Puedes preguntarme, por ejemplo:"
+    ],
+    "no": [
+      "Okay, no problem.",
+      "Vale, no pasa nada."
+    ]
+  },
+  "intents": {
+    "greet": {
+      "examples": [
+        "Hello",
+        "Hi",
+        "Good morning",
+        "Good evening",
+        "Hi, how's it going?",
+        "Hey there!",
+        "Hello everyone"
+      ],
+      "clarify": [
+        "Are you saying hello?",
+        "¿Me estás saludando?"
+      ]
+    },
+    "how_are_you": {
+      "examples": [
+        "How are you?",
+        "How are you doing?",
+        "Are you okay?",
+        "How's your day?",
+        "Everything alright?",
+        "How do you feel today?"
+      ],
+      "clarify": [
+        "Are you asking how I am?",
+        "¿Me preguntas cómo estoy?"
+      ]
+    },
+    "ask_name": {
+      "examples": [
+        "What's your name?",
+        "What is your name?",
+        "Who are you?",
+        "May I ask your name?",
+        "What are you called?"
+      ],
+      "clarify": [
+        "Do you want to know my name?",
+        "¿Quieres saber mi nombre?"
+      ]
+    },
+    "thanks": {
+      "examples": [
+        "Thank you",
+        "Thanks",
+        "Thanks a lot",
+        "Thank you very much",
+        "Cheers, that's kind of you"
+      ],
+      "clarify": [
+        "Are you thanking me?",
+        "¿Me estás dando las gracias?"
+      ]
+    },
+    "bye": {
+      "examples": [
+        "Goodbye",
+        "Bye",
+        "See you later",
+        "See you tomorrow",
+        "Have a nice day",
+        "I have to go, bye"
+      ],
+      "clarify": [
+        "Are you leaving already?",
+        "¿Ya te vas?"
+      ]
+    },
+    "yes": {
+      "examples": [
+        "Yes",
+        "Yes, please",
+        "Exactly",
+        "Sure",
+        "That's right",
+        "Okay"
+      ],
+      "clarify": [
+        "Yes?",
+        "¿Sí?"
+      ]
+    },
+    "no": {
+      "examples": [
+        "No",
+        "No, thanks",
+        "Not really",
+        "No, that's not it"
+      ],
+      "clarify": [
+        "No?",
+        "¿No?"
+      ]
+    },
+    "repeat": {
+      "examples": [
+        "Can you repeat that?",
+        "Sorry?",
+        "Could you say that again, please?",
+        "Slower, please",
+        "I didn't hear you",
+        "What did you say?"
+      ],
+      "clarify": [
+        "Do you want me to repeat it?",
+        "¿Quieres que lo repita?"
+      ]
+    },
+    "help": {
+      "examples": [
+        "I don't understand",
+        "I don't speak English well",
+        "Help",
+        "I only speak a little English",
+        "I didn't understand anything",
+        "What can I say?"
+      ],
+      "clarify": [
+        "Do you need help?",
+        "¿Necesitas ayuda?"
+      ]
+    },
+    "order_coffee": {
+      "examples": [
+        "A coffee, please",
+        "I'd like a coffee",
+        "Can I have a coffee?",
+        "Could I get a coffee?",
+        "I'll have a coffee",
+        "One espresso, thanks",
+        "I'd like a cappuccino",
+        "Can I get a cappuccino, please?"
+      ],
+      "clarify": [
+        "Do you want to order a coffee?",
+        "¿Quieres pedir un café?"
+      ]
+    },
+    "ask_pastry": {
+      "examples": [
+        "Do you have croissants?",
+        "I'd like a croissant",
+        "Is there anything to eat?",
+        "Do you have any pastries?",
+        "A cream croissant, please",
+        "What do you have to eat?"
+      ],
+      "clarify": [
+        "Hungry? Do you want a croissant?",
+        "¿Tienes hambre? ¿Quieres un cruasán?"
+      ]
+    },
+    "ask_toilet": {
+      "examples": [
+        "Where is the toilet?",
+        "Excuse me, where are the toilets?",
+        "Is there a bathroom here?",
+        "Can I use the restroom?"
+      ],
+      "clarify": [
+        "Are you looking for the toilet?",
+        "¿Buscas el baño?"
+      ]
+    },
+    "ask_way_sea": {
+      "examples": [
+        "How do I get to the sea?",
+        "Where is the beach?",
+        "How can I go to the sea?",
+        "Is the sea far?",
+        "I'd like to go to the beach"
+      ],
+      "clarify": [
+        "Do you want to go to the sea?",
+        "¿Quieres ir al mar?"
+      ]
+    },
+    "ask_price": {
+      "examples": [
+        "How much is it?",
+        "How much does it cost?",
+        "What's the price?",
+        "How much do I owe you?",
+        "How much is this?",
+        "What does it cost?",
+        "How much?"
+      ],
+      "clarify": [
+        "Do you want to know the price?",
+        "¿Quieres saber el precio?"
+      ]
+    },
+    "just_looking": {
+      "examples": [
+        "I'm just looking",
+        "Just looking, thanks",
+        "I'm only having a look",
+        "Nothing, I'm just browsing",
+        "I'm fine, just looking around"
+      ],
+      "clarify": [
+        "Are you just looking?",
+        "¿Solo estás mirando?"
+      ]
+    },
+    "ask_sofa": {
+      "examples": [
+        "I'm looking for a sofa",
+        "I'd like a sofa",
+        "Do you have sofas?",
+        "I need a sofa",
+        "Do you sell sofas?",
+        "A sofa for my living room",
+        "I want to buy a couch"
+      ],
+      "clarify": [
+        "Are you looking for a sofa?",
+        "¿Buscas un sofá?"
+      ]
+    },
+    "choose_sofa": {
+      "examples": [
+        "The blue one",
+        "I prefer the green one",
+        "The blue sofa, please",
+        "I like the green one",
+        "The green one looks nicer",
+        "I'd like the blue one"
+      ],
+      "clarify": [
+        "Have you picked a colour?",
+        "¿Has elegido un color?"
+      ]
+    },
+    "buy_it": {
+      "examples": [
+        "I'll take it",
+        "I'll buy it",
+        "Okay, I'll take it",
+        "I want to buy it",
+        "Can I pay by card?",
+        "I'll buy it right now"
+      ],
+      "clarify": [
+        "Do you want to buy it?",
+        "¿Quieres comprarlo?"
+      ]
+    },
+    "ask_other_furniture": {
+      "examples": [
+        "Do you have a table?",
+        "I'm looking for a bed",
+        "I'd like a chair",
+        "Do you have lamps?",
+        "I need a wardrobe",
+        "Do you sell tables?"
+      ],
+      "clarify": [
+        "Are you looking for another piece of furniture?",
+        "¿Buscas otro mueble?"
+      ]
+    },
+    "buy_ticket": {
+      "examples": [
+        "A ticket to Marina, please",
+        "I'd like a ticket to the sea",
+        "A return ticket, please",
+        "Can I buy a ticket?",
+        "Could I have a ticket to Marina?",
+        "One ticket, please",
+        "Two tickets to Marina"
+      ],
+      "clarify": [
+        "Do you want a ticket?",
+        "¿Quieres un billete?"
+      ]
+    },
+    "ask_platform": {
+      "examples": [
+        "Which platform does it leave from?",
+        "What platform is it?",
+        "Where do I catch the train?",
+        "Which platform does the train arrive at?",
+        "Where is platform two?"
+      ],
+      "clarify": [
+        "Are you looking for the platform?",
+        "¿Buscas el andén?"
+      ]
+    },
+    "ask_time": {
+      "examples": [
+        "What time does the train leave?",
+        "When is the next train?",
+        "What time is there a train?",
+        "Is the train late?",
+        "When does the train arrive?"
+      ],
+      "clarify": [
+        "Do you want to know the time?",
+        "¿Quieres saber el horario?"
+      ]
+    }
+  },
+  "npcs": {
+    "barista": {
+      "name": "Luca",
+      "where": "at the café in the square",
+      "greet": {
+        "first": [
+          "Hi! Is this your first time here?",
+          "¡Hola! ¿Es tu primera vez aquí?"
+        ],
+        "again": [
+          "Ah, hello again! What can I get you?",
+          "¡Ah, hola otra vez! ¿Qué te pongo?"
+        ],
+        "regular": [
+          "Hi! The usual coffee?",
+          "¡Hola! ¿Lo de siempre?"
+        ]
+      },
+      "replies": {
+        "order_coffee": {
+          "say": [
+            "Here's your coffee! That's one euro twenty.",
+            "¡Aquí tienes tu café! Es un euro veinte."
+          ],
+          "set": "coffee"
+        },
+        "ask_pastry": {
+          "say": [
+            "Yes, cream and chocolate croissants, fresh from the oven!",
+            "Sí, cruasanes de crema y de chocolate, ¡recién hechos!"
+          ]
+        },
+        "ask_toilet": {
+          "say": [
+            "At the back on the right, next to the green door.",
+            "Al fondo a la derecha, al lado de la puerta verde."
+          ]
+        },
+        "ask_way_sea": {
+          "say": [
+            "Take the train at the station. The next stop is Marina, right by the sea!",
+            "Coge el tren en la estación. La próxima parada es Marina, ¡justo al lado del mar!"
+          ]
+        },
+        "ask_price": {
+          "say": [
+            "A coffee is one euro twenty, a cappuccino one euro fifty.",
+            "Un café cuesta un euro veinte y un capuchino un euro cincuenta."
+          ]
+        }
+      }
+    },
+    "shop": {
+      "name": "Rosa",
+      "where": "in the furniture shop",
+      "greet": {
+        "first": [
+          "Hi! Looking for something for your home?",
+          "¡Hola! ¿Buscas algo para casa?"
+        ],
+        "again": [
+          "Welcome back! Have you thought about the sofa?",
+          "¡Bienvenido otra vez! ¿Has pensado en el sofá?"
+        ],
+        "regular": [
+          "Hi! How's the new sofa?",
+          "¡Hola! ¿Qué tal el sofá nuevo?"
+        ]
+      },
+      "replies": {
+        "just_looking": {
+          "say": [
+            "Of course, take your time!",
+            "¡Claro, tómate tu tiempo!"
+          ]
+        },
+        "ask_sofa": {
+          "say": [
+            "Yes! We have a blue sofa and a green one. Which do you prefer?",
+            "¡Sí! Tenemos un sofá azul y uno verde. ¿Cuál prefieres?"
+          ],
+          "set": "sofa_seen"
+        },
+        "choose_sofa": {
+          "say": [
+            "Great choice! It's very comfortable.",
+            "¡Muy buena elección! Es muy cómodo."
+          ],
+          "set": "sofa_chosen",
+          "needs": "sofa_seen",
+          "otherwise": [
+            "Which one? Have a look at our sofas first!",
+            "¿Cuál? ¡Primero mira nuestros sofás!"
+          ]
+        },
+        "buy_it": {
+          "say": [
+            "Perfect! We'll deliver it to your home tomorrow.",
+            "¡Perfecto! Te lo llevamos a casa mañana."
+          ],
+          "set": "sofa_bought",
+          "needs": "sofa_chosen",
+          "otherwise": [
+            "What would you like to buy? Pick a sofa first.",
+            "¿Qué quieres comprar? Elige primero un sofá."
+          ]
+        },
+        "ask_other_furniture": {
+          "say": [
+            "Beds, tables and chairs are upstairs.",
+            "Las camas, mesas y sillas están en la planta de arriba."
+          ]
+        },
+        "ask_price": {
+          "say": [
+            "The blue sofa is three hundred euros, the green one two hundred and fifty.",
+            "El sofá azul cuesta trescientos euros y el verde doscientos cincuenta."
+          ]
+        }
+      }
+    },
+    "clerk": {
+      "name": "Marco",
+      "where": "at the station ticket office",
+      "greet": {
+        "first": [
+          "Good morning! Where would you like to go?",
+          "¡Buenos días! ¿Adónde quiere ir?"
+        ],
+        "again": [
+          "Back again? Another ticket?",
+          "¿Otra vez por aquí? ¿Otro billete?"
+        ],
+        "regular": [
+          "Good morning! Marina again?",
+          "¡Buenos días! ¿Otra vez a Marina?"
+        ]
+      },
+      "replies": {
+        "buy_ticket": {
+          "say": [
+            "Here's your ticket to Marina: two euros ten. The train leaves from platform two.",
+            "Aquí tiene su billete para Marina: dos euros diez. El tren sale del andén dos."
+          ],
+          "set": "ticket"
+        },
+        "ask_platform": {
+          "say": [
+            "Platform two, on the left after the stairs.",
+            "Andén dos, a la izquierda después de las escaleras."
+          ]
+        },
+        "ask_time": {
+          "say": [
+            "The next train to Marina leaves {time}.",
+            "El próximo tren para Marina sale {time}."
+          ]
+        },
+        "ask_way_sea": {
+          "say": [
+            "Take the train to Marina! It only takes five minutes.",
+            "¡Con el tren a Marina! Solo son cinco minutos."
+          ]
+        },
+        "ask_price": {
+          "say": [
+            "A ticket to Marina costs two euros ten.",
+            "Un billete para Marina cuesta dos euros diez."
+          ]
+        }
+      }
+    }
+  },
+  "missions": [
+    {
+      "npc": "barista",
+      "intent": "greet",
+      "text": "Say hello to Luca at the café"
+    },
+    {
+      "npc": "barista",
+      "intent": "order_coffee",
+      "text": "Order a coffee"
+    },
+    {
+      "npc": "shop",
+      "intent": "ask_sofa",
+      "text": "Ask Rosa for a sofa"
+    },
+    {
+      "npc": "shop",
+      "intent": "ask_price",
+      "text": "Ask how much the sofa is"
+    },
+    {
+      "npc": "clerk",
+      "intent": "buy_ticket",
+      "text": "Buy a train ticket to the sea"
+    }
+  ],
+  "objects": {
+    "fountain": [
+      "the fountain",
+      "la fuente"
+    ],
+    "bench": [
+      "the bench",
+      "el banco"
+    ],
+    "tree": [
+      "the tree",
+      "el árbol"
+    ],
+    "lamp": [
+      "the street lamp",
+      "la farola"
+    ],
+    "cat": [
+      "the cat",
+      "el gato"
+    ],
+    "flowers": [
+      "the flowers",
+      "las flores"
+    ],
+    "sofa": [
+      "the sofa",
+      "el sofá"
+    ],
+    "table": [
+      "the café table",
+      "la mesa"
+    ],
+    "clock": [
+      "the clock",
+      "el reloj"
+    ],
+    "bicycle": [
+      "the bicycle",
+      "la bicicleta"
+    ]
+  }
+}

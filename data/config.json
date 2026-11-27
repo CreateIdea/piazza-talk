@@ -1,0 +1,14 @@
+{
+  "transformers": "3.7.6",
+  "dtype": "q8",
+  "models": {
+    "en": { "id": "Xenova/all-MiniLM-L6-v2", "download": "22 MB", "multilingual": false },
+    "es": { "id": "Xenova/paraphrase-multilingual-MiniLM-L12-v2", "download": "113 MB", "multilingual": true }
+  },
+  "tuning": {
+    "Xenova/all-MiniLM-L6-v2": { "keywordWeight": 0.3, "match": 0.5, "clarify": 0.42 },
+    "Xenova/paraphrase-multilingual-MiniLM-L12-v2": { "keywordWeight": 0.5, "match": 0.57, "clarify": 0.5 },
+    "keywords": { "keywordWeight": 1, "match": 0.6, "clarify": 0.34 }
+  },
+  "contextBonus": 0.05
+}
