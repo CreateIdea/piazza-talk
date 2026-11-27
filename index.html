@@ -98,7 +98,7 @@
     <ol class="steps">
       <li><b>Write the dialogue.</b> Each thing a player might want (<code>ask_price</code>, <code>order_coffee</code>) gets 5 to 8 example sentences and one hand-written answer per person. That's all in <code>data/en.json</code> and <code>data/es.json</code>.</li>
       <li><b>Precompute the examples.</b> <code>npm run vectors</code> turns every example into 384 numbers with the same small model the browser uses, and saves them in <code>data/vectors/</code>.</li>
-      <li><b>Load one model per player.</b> English learners download a 22 MB English model, Spanish learners a 113 MB multilingual one. Only the one for your language loads, once, and the browser keeps it.</li>
+      <li><b>Load one model per player.</b> English learners download a 22 MB English model, Spanish learners a 130 MB multilingual one. Only the one for your language loads, once, and the browser keeps it.</li>
       <li><b>Understand, then answer from the script.</b> Your sentence becomes a vector in a background worker (a few milliseconds). It's compared with all examples, blended with plain word overlap, and the best intent picks the written answer. Unsure? The person asks a check question. Lost? They suggest what you could say.</li>
     </ol>
     <div class="facts">

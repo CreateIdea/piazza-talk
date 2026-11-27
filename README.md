@@ -46,7 +46,7 @@ The player can type anything ("can i has coffee", "you got couches?", "how much 
 | Learning | Model | Download (once, then cached by the browser) |
 |---|---|---|
 | English | `Xenova/all-MiniLM-L6-v2` (English only) | 22 MB |
-| Spanish | `Xenova/paraphrase-multilingual-MiniLM-L12-v2` (50+ languages) | 113 MB |
+| Spanish | `Xenova/paraphrase-multilingual-MiniLM-L12-v2` (50+ languages) | 130 MB |
 
 The models load through [transformers.js](https://github.com/huggingface/transformers.js) from a CDN, run on the CPU via WebAssembly, and need no server or GPU. Embedding one sentence takes a few milliseconds on a normal laptop.
 
