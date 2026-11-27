@@ -419,7 +419,7 @@ const MIC_ERRORS = {
   'not-allowed': 'The microphone is blocked for this page. Click the icon left of the address, allow the microphone, and try again.',
   'service-not-allowed': 'This browser does not allow speech recognition here. Try Chrome or Edge, or type instead.',
   'audio-capture': 'No microphone was found. Check that one is connected and not used by another app.',
-  'no-speech': "I didn't hear anything. Click the microphone and start speaking right away.",
+  'no-speech': "I didn't hear anything. Click the microphone and start speaking right away. Still nothing? Your browser may be using another microphone: click the icon left of the address and pick the right one (Bluetooth headsets often need a second before they listen).",
   network: 'Speech recognition could not reach its server. It needs internet, and some browsers (like Brave) switch it off. Try Chrome or Edge.',
   'language-not-supported': `This browser can't recognise ${data.name} speech.`,
   aborted: 'Listening was stopped.',
