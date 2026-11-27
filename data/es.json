@@ -57,6 +57,10 @@
     "no": [
       "Vale, no pasa nada.",
       "Okay, no problem."
+    ],
+    "im_fine": [
+      "¡Me alegro! ¿Qué te pongo?",
+      "Glad to hear it! What can I get you?"
     ]
   },
   "intents": {
@@ -384,6 +388,21 @@
       "clarify": [
         "¿No tienes dinero?",
         "You don't have any money?"
+      ]
+    },
+    "im_fine": {
+      "examples": [
+        "Muy bien",
+        "Bien",
+        "Estoy bien",
+        "Estoy muy bien",
+        "Muy bien, gracias",
+        "Genial",
+        "Bastante bien"
+      ],
+      "clarify": [
+        "¿Estás bien?",
+        "Are you well?"
       ]
     }
   },

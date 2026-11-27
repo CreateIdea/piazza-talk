@@ -127,7 +127,13 @@ kbd { font: 700 0.75rem var(--font-body); border: 1px solid var(--line); border-
 .say button:disabled, .say input:disabled { opacity: 0.5; cursor: not-allowed; }
 .mic { width: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; position: relative; }
 .mic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 16px; margin: -9px 0 0 -5px; border-radius: 6px; background: var(--teal); }
+.mic.on { border-color: var(--accent); animation: listen 1.2s ease-in-out infinite; }
 .mic.on::after { background: var(--accent); }
+.mic.off::after { background: var(--line); }
+@keyframes listen { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); } }
+.mic-status { margin: -4px 12px 10px; font-size: 0.82rem; color: var(--muted); }
+.mic-status.warn { color: var(--gold); }
+.mic-status.error { color: var(--accent); }
 
 .drawer { border-top: 1px solid var(--line); background: var(--bg); }
 .tabs { display: flex; border-bottom: 1px solid var(--line); }

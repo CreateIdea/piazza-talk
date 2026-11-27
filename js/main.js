@@ -118,6 +118,7 @@ function openChat(npcId) {
   $('#log').replaceChildren();
   $('#chat').classList.add('talking');
   $('#say').disabled = false; $('#send').disabled = false;
+  micStatus('');
   npcSays(greeting(npcId));
   if (!state.flags[`met_${npcId}`]) { state.flags[`met_${npcId}`] = true; save(); }
   suggest([]);
@@ -412,18 +413,66 @@ function speak(text, rate = 1) {
   speechSynthesis.speak(u);
 }
 
+// Speech input uses the browser's own recognition (Chrome, Edge and Safari send the audio to
+// their own servers). Every way it can fail gets a plain message plus the browser's error code.
+const MIC_ERRORS = {
+  'not-allowed': 'The microphone is blocked for this page. Click the icon left of the address, allow the microphone, and try again.',
+  'service-not-allowed': 'This browser does not allow speech recognition here. Try Chrome or Edge, or type instead.',
+  'audio-capture': 'No microphone was found. Check that one is connected and not used by another app.',
+  'no-speech': "I didn't hear anything. Click the microphone and start speaking right away.",
+  network: 'Speech recognition could not reach its server. It needs internet, and some browsers (like Brave) switch it off. Try Chrome or Edge.',
+  'language-not-supported': `This browser can't recognise ${data.name} speech.`,
+  aborted: 'Listening was stopped.',
+};
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = $('#mic');
+let listening = null;
+function micStatus(text, kind = '') {
+  const s = $('#micStatus');
+  s.textContent = text;
+  s.className = `mic-status ${kind}`;
+  s.hidden = !text;
+}
 if (Recognition) {
-  const mic = $('#mic');
   mic.hidden = false;
   mic.addEventListener('click', () => {
-    const rec = new Recognition();
-    rec.lang = data.speech;
-    rec.onstart = () => mic.classList.add('on');
-    rec.onend = () => mic.classList.remove('on');
-    rec.onresult = (e) => { $('#say').value = e.results[0][0].transcript; $('#form').requestSubmit(); };
-    rec.start();
+    if (listening) { listening.stop(); return; }
+    if (!chat.npc) { micStatus('Walk up to someone first, then talk.', 'warn'); return; }
+    let rec;
+    try {
+      rec = new Recognition();
+      rec.lang = data.speech;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+    } catch (err) {
+      micStatus(`Speech input could not start (${err.name || err}). You can type instead.`, 'error');
+      return;
+    }
+    let heard = '', failed = false;
+    rec.onstart = () => { listening = rec; mic.classList.add('on'); micStatus(`Listening (${data.speech})… speak now. Click again to stop.`); };
+    rec.onresult = (e) => {
+      heard = [...e.results].map((r) => r[0].transcript).join(' ');
+      $('#say').value = heard;
+    };
+    rec.onerror = (e) => {
+      failed = true;
+      console.warn('speech recognition error', e.error, e.message);
+      micStatus(`${MIC_ERRORS[e.error] || 'Speech input failed.'} (error: ${e.error}${e.message ? `, ${e.message}` : ''})`, 'error');
+    };
+    rec.onend = () => {
+      listening = null;
+      mic.classList.remove('on');
+      if (failed) return;
+      if (heard.trim()) { micStatus(''); $('#form').requestSubmit(); }
+      else micStatus(MIC_ERRORS['no-speech'], 'warn');
+    };
+    try { rec.start(); } catch (err) { micStatus(`Speech input could not start (${err.name || err}).`, 'error'); }
   });
+} else {
+  // Show the button anyway, so people know why there is no speech input in this browser.
+  mic.hidden = false;
+  mic.classList.add('off');
+  mic.addEventListener('click', () => micStatus('This browser has no speech recognition (Firefox, for example). Try Chrome, Edge or Safari, or type instead.', 'warn'));
 }
 
 // ---------- page wiring ----------

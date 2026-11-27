@@ -72,8 +72,8 @@ The models load through [transformers.js](https://github.com/huggingface/transfo
 
 | | Hybrid (model + words) | Words only, no model |
 |---|---|---|
-| English | 90% | 74% |
-| Spanish | 92% | 86% |
+| English | 91% | 73% |
+| Spanish | 92% | 87% |
 
 Small multilingual models give every sentence a fairly high similarity, so blending in plain word overlap matters a lot for Spanish (embeddings alone: 69%). `node tools/tune.mjs es` searches for the best blend and thresholds. The remaining misses show what to do next: add an example sentence for each miss (for example "price of the sofa?" to `ask_price`) and run `npm run vectors` again.
 
