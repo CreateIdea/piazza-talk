@@ -25,7 +25,9 @@ The player can type anything ("can i has coffee", "you got couches?", "how much 
 - Ask Luca for a sofa: he sends you to Rosa. Characters know who can help.
 - Type in the wrong language ("how much is it?" in Spanish mode). The character asks for Spanish and, because the Spanish model is multilingual, suggests the right sentence: *¿Cuánto es?*
 - Say something vague: the character asks a check question ("Do you want to know the price?"), and you answer yes or no.
-- Order a coffee, then come back: Luca remembers ("The usual coffee?"). Rosa won't sell you a sofa before you've picked one.
+- Order any drink on Luca's menu ("a flat white", "otro cortado"): he repeats your order with its price, and tells you when he doesn't have something ("¿Un baraquito? Uy, eso no lo tenemos...").
+- Tell Luca you have no money: he offers a deal (carry the chairs out and the coffee is on him). Say yes for a free coffee.
+- Come back later: Luca remembers ("The usual coffee?"). Rosa won't sell you a sofa before you've picked one.
 - Tap things in the square (the fountain, the cat, the clock) to hear and collect their names.
 - Open **Under the hood** to see how each sentence was scored, and switch to *Words only, no model* to compare.
 
@@ -56,8 +58,8 @@ The models load through [transformers.js](https://github.com/huggingface/transfo
 
 | | Hybrid (model + words) | Words only, no model |
 |---|---|---|
-| English | 89% | 68% |
-| Spanish | 88% | 84% |
+| English | 90% | 69% |
+| Spanish | 89% | 86% |
 
 Small multilingual models give every sentence a fairly high similarity, so blending in plain word overlap matters a lot for Spanish (embeddings alone: 69%). `node tools/tune.mjs es` searches for the best blend and thresholds. The remaining misses show what to do next: add an example sentence for each miss (for example "price of the sofa?" to `ask_price`) and run `npm run vectors` again.
 

@@ -36,6 +36,10 @@
     ["when train go", "clerk", "ask_time"],
     ["next train what time", "clerk", "ask_time"],
     ["i want a sofa", "barista", "ask_sofa"],
+    ["i got no money", "barista", "no_money"],
+    ["i forgot my purse", "barista", "no_money"],
+    ["can i do something for you so i don't pay", "barista", "no_money"],
+    ["a cup of tea please", "barista", "order_coffee"],
     ["the weather is nice", "barista", "none"],
     ["my dog likes football", "shop", "none"],
     ["purple elephants dance", "clerk", "none"]
@@ -70,6 +74,10 @@
     ["que anden", "clerk", "ask_platform"],
     ["cuando sale tren", "clerk", "ask_time"],
     ["quiero un sofa", "barista", "ask_sofa"],
+    ["no tengo dinero. que puedes hacer para ti por pagar por mi cafe?", "barista", "no_money"],
+    ["me olvide la cartera", "barista", "no_money"],
+    ["quiero un baraquito por favor", "barista", "order_coffee"],
+    ["un te por favor", "barista", "order_coffee"],
     ["hace buen tiempo hoy", "barista", "none"],
     ["mi perro juega al futbol", "shop", "none"],
     ["elefantes morados bailan", "clerk", "none"]

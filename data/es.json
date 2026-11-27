@@ -192,7 +192,9 @@
         "Para mí un café",
         "Un expreso, gracias",
         "Quiero un capuchino",
-        "¿Me pone un café con leche, por favor?"
+        "¿Me pone un café con leche, por favor?",
+        "Otro café, por favor",
+        "Vale, un té entonces"
       ],
       "clarify": [
         "¿Quieres pedir un café?",
@@ -246,7 +248,9 @@
         "¿Cuánto le debo?",
         "¿Cuánto vale esto?",
         "¿Cuánto pago?",
-        "¿Cuánto cuesta esto?"
+        "¿Cuánto cuesta esto?",
+        "¿Cuánto vale el café?",
+        "¿Qué precio tiene el capuchino?"
       ],
       "clarify": [
         "¿Quieres saber el precio?",
@@ -363,6 +367,24 @@
         "¿Quieres saber el horario?",
         "Do you want to know the time?"
       ]
+    },
+    "no_money": {
+      "examples": [
+        "No tengo dinero",
+        "Me he olvidado la cartera",
+        "No puedo pagar",
+        "¿Puedo pagar mañana?",
+        "¿Puedo trabajar para pagar el café?",
+        "¿Qué puedo hacer para pagarte?",
+        "No llevo dinero encima",
+        "¿Te puedo ayudar en vez de pagar?",
+        "No tengo dinero, ¿qué puedo hacer?",
+        "¿Puedo hacer algo por ti para pagar el café?"
+      ],
+      "clarify": [
+        "¿No tienes dinero?",
+        "You don't have any money?"
+      ]
     }
   },
   "npcs": {
@@ -386,10 +408,15 @@
       "replies": {
         "order_coffee": {
           "say": [
-            "¡Aquí tienes tu café! Es un euro veinte.",
-            "Here's your coffee! That's one euro twenty."
+            "¡Aquí tienes tu {item}! Serían {price}.",
+            "Here's your {item}! That's {price}."
           ],
-          "set": "coffee"
+          "set": "coffee",
+          "again": [
+            "¿Otro {item}? ¡Marchando! Serían {price}.",
+            "Another {item}? Coming right up! That's {price}."
+          ],
+          "menu": true
         },
         "ask_pastry": {
           "say": [
@@ -414,7 +441,111 @@
             "Un café cuesta un euro veinte y un capuchino un euro cincuenta.",
             "A coffee is one euro twenty and a cappuccino one euro fifty."
           ]
+        },
+        "no_money": {
+          "say": [
+            "¿No tienes dinero? Bueno... si me ayudas a sacar las sillas a la terraza, te invito al café. ¿Vale?",
+            "No money? Well... if you help me carry the chairs out to the terrace, the coffee is on me. Deal?"
+          ],
+          "offer": "deal_chairs"
+        },
+        "deal_chairs": {
+          "say": [
+            "¡Genial! Una, dos, tres... ¡ya está! Gracias. El café es gratis, invita la casa.",
+            "Great! One, two, three... done! Thanks. The coffee is free, it's on the house."
+          ],
+          "set": "helped_luca"
         }
+      },
+      "menu": {
+        "articles": [
+          "un",
+          "una",
+          "otro",
+          "otra"
+        ],
+        "skip": [
+          "poco",
+          "vaso",
+          "taza",
+          "grande",
+          "pequeno",
+          "de",
+          "solo",
+          "momento"
+        ],
+        "items": [
+          {
+            "name": "café con leche",
+            "price": "un euro cuarenta",
+            "tr": "white coffee",
+            "price_tr": "one euro forty",
+            "also": [
+              "cafe con leche",
+              "con leche"
+            ]
+          },
+          {
+            "name": "café",
+            "price": "un euro veinte",
+            "tr": "coffee",
+            "price_tr": "one euro twenty",
+            "also": [
+              "cafe",
+              "cafecito",
+              "cafe solo"
+            ]
+          },
+          {
+            "name": "cortado",
+            "price": "un euro treinta",
+            "tr": "cortado",
+            "price_tr": "one euro thirty",
+            "also": []
+          },
+          {
+            "name": "capuchino",
+            "price": "un euro cincuenta",
+            "tr": "cappuccino",
+            "price_tr": "one euro fifty",
+            "also": [
+              "capuccino",
+              "cappuccino"
+            ]
+          },
+          {
+            "name": "expreso",
+            "price": "un euro veinte",
+            "tr": "espresso",
+            "price_tr": "one euro twenty",
+            "also": [
+              "espresso",
+              "expresso"
+            ]
+          },
+          {
+            "name": "té",
+            "price": "un euro",
+            "tr": "tea",
+            "price_tr": "one euro",
+            "also": [
+              "te"
+            ]
+          },
+          {
+            "name": "chocolate",
+            "price": "dos euros",
+            "tr": "hot chocolate",
+            "price_tr": "two euros",
+            "also": [
+              "chocolate caliente"
+            ]
+          }
+        ],
+        "unknown": [
+          "¿Un {word}? Uy, eso no lo tenemos. Hay café, cortado, capuchino, té y chocolate.",
+          "A {word}? Oh, we don't have that. There's coffee, cortado, cappuccino, tea and hot chocolate."
+        ]
       }
     },
     "shop": {
@@ -483,6 +614,12 @@
             "El sofá azul cuesta trescientos euros y el verde doscientos cincuenta.",
             "The blue sofa is three hundred euros, the green one two hundred and fifty."
           ]
+        },
+        "no_money": {
+          "say": [
+            "No pasa nada, puedes pagar en tres plazos, sin intereses.",
+            "No problem, you can pay in three instalments, interest-free."
+          ]
         }
       }
     },
@@ -534,6 +671,12 @@
             "Un billete para Marina cuesta dos euros diez.",
             "A ticket to Marina costs two euros ten."
           ]
+        },
+        "no_money": {
+          "say": [
+            "Lo siento, sin billete no se puede subir al tren. Pero a Marina también se llega andando: ¡una hora por la costa!",
+            "Sorry, you can't get on the train without a ticket. But you can also walk to Marina: one hour along the coast!"
+          ]
         }
       }
     }
@@ -548,6 +691,11 @@
       "npc": "barista",
       "intent": "order_coffee",
       "text": "Order a coffee"
+    },
+    {
+      "npc": "barista",
+      "intent": "deal_chairs",
+      "text": "Get a coffee without paying"
     },
     {
       "npc": "shop",

@@ -68,10 +68,42 @@ function trainTime() {
   d.setMinutes(Math.ceil(d.getMinutes() / 5) * 5);
   return d.toTimeString().slice(0, 5);
 }
-function fill(line, npcId) {
+/** Fill {name}, {time}, {item}, {price} and {word}. Index 1 is the translation, with its own item names. */
+function fill(line, npcId, extra = {}) {
   const npc = data.npcs[npcId];
-  const vars = (i) => ({ name: npc.name, time: data.lines.time[i].replace('{time}', trainTime()) });
+  const vars = (i) => ({
+    name: npc.name,
+    time: data.lines.time[i].replace('{time}', trainTime()),
+    word: extra.word,
+    item: i ? extra.item?.tr : extra.item?.name,
+    price: i ? extra.item?.price_tr : extra.item?.price,
+  });
   return line.map((s, i) => s.replace(/\{(\w+)\}/g, (m, k) => vars(i)[k] ?? m));
+}
+
+/**
+ * Which drink did the player ask for? Answers { item } for a menu item (the longest name that
+ * appears wins, so "café con leche" beats "café"), { unknown: word } for something after
+ * "un/a/an" that isn't on the menu ("un baraquito"), or the first item when nothing is named.
+ */
+function pickItem(menu, text) {
+  const padded = ` ${M.normalize(text)} `;
+  let best = null;
+  for (const item of menu.items) {
+    for (const alias of [item.name, ...item.also]) {
+      const a = M.normalize(alias);
+      if (padded.includes(` ${a} `) && (!best || a.length > best.len)) best = { item, len: a.length };
+    }
+  }
+  if (best) return { item: best.item, named: true };
+  const words = M.tokens(text);
+  for (let i = 0; i < words.length; i++) {
+    if (!menu.articles.includes(words[i])) continue;
+    let j = i + 1;
+    while (j < words.length && menu.skip.includes(words[j])) j++;
+    if (j < words.length && words[j] !== 'favor' && words[j] !== 'please') return { unknown: words[j] };
+  }
+  return { item: menu.items.find((it) => /^(cafe|coffee)$/.test(M.normalize(it.name))) || menu.items[0] };
 }
 
 // ---------- conversation ----------
@@ -129,22 +161,21 @@ async function handleSentence(text) {
   } else {
     decision = { ...M.decide(M.keywordRank(text, examples), { ...ctx, thresholds: config.tuning.keywords }), method: modelState === 'ready' ? 'keywords' : 'keywords (model still loading)' };
   }
+  decision = menuOrder(decision, text, npcId);
   showAnalysis(decision);
 
   if (chat.pending && decision.kind === 'match' && (decision.top.intent === 'yes' || decision.top.intent === 'no')) {
-    const intent = chat.pending; chat.pending = null;
-    if (decision.top.intent === 'yes') respond(intent);
+    const { intent, text: earlier } = chat.pending; chat.pending = null;
+    if (decision.top.intent === 'yes') respond(intent, earlier);
     else npcSays(data.common.no);
     return;
   }
   chat.pending = null;
   if (decision.kind === 'match') {
-    if (decision.method !== 'exact' && decision.top.raw < 0.9 && M.normalize(decision.top.nearest) !== M.normalize(text)) {
-      alsoSay(decision.top.nearest);
-    }
-    respond(decision.top.intent);
+    if (worthRecasting(decision, text)) alsoSay(decision.top.nearest);
+    respond(decision.top.intent, text);
   } else if (decision.kind === 'clarify') {
-    chat.pending = decision.top.intent;
+    chat.pending = { intent: decision.top.intent, text };
     npcSays(data.intents[decision.top.intent].clarify);
     suggest([data.intents.yes.examples[0], data.intents.no.examples[0]]);
   } else {
@@ -154,7 +185,34 @@ async function handleSentence(text) {
   }
 }
 
-function respond(intent) {
+/**
+ * Naming something from this person's menu ("Vale, un cortado entonces", "otro té") is an order,
+ * unless the sentence clearly asks something else about it (the price, paying).
+ */
+const MENU_QUESTIONS = new Set(['ask_price', 'no_money', 'ask_pastry', 'ask_toilet']);
+function menuOrder(decision, text, npcId) {
+  const npc = data.npcs[npcId];
+  const order = Object.keys(npc.replies).find((i) => npc.replies[i].menu);
+  if (!npc.menu || !order || !pickItem(npc.menu, text).named) return decision;
+  if (decision.kind === 'match' && (decision.top.intent === order || MENU_QUESTIONS.has(decision.top.intent))) return decision;
+  if (chat.pending && decision.kind === 'match' && ['yes', 'no'].includes(decision.top.intent) && !/^(vale|ok|okay|si|yes)\b/.test(M.normalize(text))) return decision;
+  const top = { intent: order, score: 1, raw: 1, nearest: text };
+  return { kind: 'match', top, ranked: [top, ...(decision.ranked || []).filter((r) => r.intent !== order).slice(0, 3)], method: 'menu word' };
+}
+
+/**
+ * Show "Another way to say it" only when it is the same request in other words: the embedding
+ * must be close, and never for answers that depend on a detail (which drink) the example lacks.
+ */
+function worthRecasting(decision, text) {
+  const top = decision.top;
+  if (decision.method === 'exact' || top.emb === undefined) return false;
+  if (data.npcs[chat.npc].replies[top.intent]?.menu) return false;
+  if (M.normalize(top.nearest) === M.normalize(text)) return false;
+  return top.emb >= (model.multilingual ? 0.8 : 0.7) && top.raw < 0.95;
+}
+
+function respond(intent, text = '') {
   const npcId = chat.npc, npc = data.npcs[npcId];
   chat.fails = 0;
   suggest([]);
@@ -164,8 +222,24 @@ function respond(intent) {
   else if (intent === 'help') { npcSays(data.common.help, 0.8); suggest(ideasFor(npcId)); }
   else if (npc.replies[intent]) {
     const r = npc.replies[intent];
-    if (r.needs && !state.flags[r.needs]) npcSays(r.otherwise);
-    else { npcSays(fill(r.say, npcId)); if (r.set) state.flags[r.set] = true; }
+    if (r.needs && !state.flags[r.needs]) { npcSays(r.otherwise); save(); return; }
+    const extra = {};
+    if (r.menu && npc.menu) {
+      const pick = pickItem(npc.menu, text);
+      if (pick.unknown) { npcSays(fill(npc.menu.unknown, npcId, { word: pick.unknown })); return; }
+      extra.item = pick.item;
+    }
+    // A second time gets a different line, so people don't sound like a recording.
+    // With a menu, "another" only fits when it's the same drink as last time.
+    const repeat = r.set && state.flags[r.set] && (!extra.item || state.flags[`${r.set}_item`] === extra.item.name);
+    npcSays(fill(r.again && repeat ? r.again : r.say, npcId, extra));
+    if (r.set) state.flags[r.set] = true;
+    if (extra.item) state.flags[`${r.set}_item`] = extra.item.name;
+    if (r.offer) {
+      // The person proposes something; a "yes" or "no" from the player settles it.
+      chat.pending = { intent: r.offer, text };
+      suggest([data.intents.yes.examples[0], data.intents.no.examples[0]]);
+    }
   } else if (data.common[intent]) npcSays(fill(data.common[intent], npcId));
   else {
     // Someone else in the square can answer this: send the player there.
@@ -178,7 +252,7 @@ function respond(intent) {
 }
 
 function ideasFor(npcId) {
-  return Object.keys(data.npcs[npcId].replies).slice(0, 3).map((i) => data.intents[i].examples[0]);
+  return Object.keys(data.npcs[npcId].replies).filter((i) => data.intents[i]).slice(0, 3).map((i) => data.intents[i].examples[0]);
 }
 
 function completeMission(npcId, intent) {
