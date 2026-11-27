@@ -9,6 +9,7 @@
 
 import { World } from './world.js';
 import * as M from './matcher.js';
+import { createCorrector } from './corrector.js';
 
 const $ = (sel) => document.querySelector(sel);
 const fetchJSON = async (url) => (await fetch(url)).json();
@@ -19,6 +20,7 @@ const lang = config.models[params.get('lang')] ? params.get('lang') : 'en';
 const model = config.models[lang];
 const tune = config.tuning[model.id];
 const [data, vectorFile] = await Promise.all([fetchJSON(`data/${lang}.json`), fetchJSON(`data/vectors/${lang}.json`)]);
+const corrector = createCorrector(data);
 const examples = vectorFile.items.map((it) => ({ intent: it.intent, text: it.text, vec: M.decodeVector(it.vec) }));
 
 // ---------- saved progress (only in this browser) ----------
@@ -129,13 +131,17 @@ function greeting(npcId) {
   return state.flags[`met_${npcId}`] ? g.again : g.first;
 }
 
-async function handleSentence(text) {
-  playerSays(text);
+async function handleSentence(typed) {
+  // Show the learner a corrected version, and understand that corrected version: a fixed typo
+  // ("cofee") or accent ("cafe") also helps the matcher.
+  const fix = M.isWrongLanguage(typed, lang) ? { text: typed, changed: false } : corrector.correct(typed);
+  playerSays(typed, fix);
+  const text = fix.text;
   const npcId = chat.npc;
   const handled = M.handledBy(data, npcId);
   const ctx = { handled, bonus: config.contextBonus };
 
-  if (M.isWrongLanguage(text, lang)) {
+  if (M.isWrongLanguage(typed, lang)) {
     const note = { kind: 'wrong', label: 'Wrong language' };
     let hint = null;
     if (model.multilingual && modelState === 'ready') {
@@ -290,9 +296,29 @@ function npcSays(line, rate = 1) {
   if (voiceOn) speak(line[0], rate);
 }
 
-function playerSays(text) {
+function playerSays(text, fix) {
   const row = el('div', 'msg me');
   row.append(el('p', 'said', text));
+  if (fix?.changed) {
+    // The corrected sentence, with every changed word marked; hover shows what was typed.
+    const p = el('p', 'fix');
+    p.append(el('span', 'lbl', 'Better: '), fix.prefix);
+    for (const t of fix.tokens) {
+      if (t.openQ) p.append(el('mark', '', '¿'));
+      if (t.changed) {
+        const m = el('mark', '', t.text);
+        if (t.was) m.title = `you wrote: ${t.was}`;
+        p.append(m);
+      } else p.append(t.text);
+      p.append(t.after);
+    }
+    row.append(p);
+    if (fix.notes.length) {
+      const ul = el('ul', 'notes');
+      for (const n of fix.notes) ul.append(el('li', '', n));
+      row.append(ul);
+    }
+  }
   $('#log').append(row);
 }
 

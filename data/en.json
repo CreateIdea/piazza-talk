@@ -748,5 +748,197 @@
       "the bicycle",
       "la bicicleta"
     ]
+  },
+  "correct": {
+    "anRule": true,
+    "vocab": "a an the and or but if then so to of in on at for with from by about into over after before up down out off again here there where when what which who whose why how this that these those it its me my mine you your yours he him his she her hers we us our they them their is am are was were be been being do does did done have has had having can could will would shall should may might must not no yes yeah yep nope ok okay please thanks thank sorry hello hi hiya hey bye goodbye cheers morning afternoon evening night day today tomorrow yesterday time now later soon well good great fine nice kind bad big small large little more less much many some any every all one two three four five ten twenty first next last another other same coffee tea latte cappuccino espresso chocolate hot cold milk sugar water juice croissant pastry cake sandwich breakfast eat drink food sweet cup mug glass table chair bed lamp wardrobe sofa couch furniture blue green red white black colour color price cost money cash card wallet purse pay paid buy bought sell sold shop store want like love need help get got give gave take took make made go going went come came look looking looked see saw watch hear say said tell told speak talk understand understood know knew think repeat slowly slow fast quick ticket train station platform leave arrive late early stop sea beach town village square street road left right straight near far bathroom toilet restroom way name called just only also very really too enough maybe sure exactly wrong agree learn english spanish language word people person friend house home live work job carry instead forgot forget remember return single cheap cheaper expensive browsing around something anything nothing everything would like likes wants needs gets goes comes looks says thinks knows works lives takes makes gives buys pays sells has does doing having getting coming making taking giving buying paying selling saying thinking working living trying try tried ask asked asking answer can't don't doesn't didn't isn't aren't wasn't won't I'm I've I'd you're it's what's where's that's there's let's here's mister miss madam sir",
+    "fixes": {
+      "i": {
+        "to": "I",
+        "note": "Always write \"I\" as a capital letter."
+      },
+      "im": {
+        "to": "I'm",
+        "note": "I'm = I am."
+      },
+      "ive": {
+        "to": "I've",
+        "note": "I've = I have."
+      },
+      "dont": {
+        "to": "don't",
+        "note": "don't, can't, isn't: with an apostrophe."
+      },
+      "cant": {
+        "to": "can't",
+        "note": "don't, can't, isn't: with an apostrophe."
+      },
+      "doesnt": {
+        "to": "doesn't",
+        "note": "don't, can't, isn't: with an apostrophe."
+      },
+      "didnt": {
+        "to": "didn't",
+        "note": "don't, can't, isn't: with an apostrophe."
+      },
+      "isnt": {
+        "to": "isn't",
+        "note": "don't, can't, isn't: with an apostrophe."
+      },
+      "whats": {
+        "to": "what's",
+        "note": "what's = what is."
+      },
+      "wheres": {
+        "to": "where's",
+        "note": "where's = where is."
+      },
+      "thats": {
+        "to": "that's",
+        "note": "that's = that is."
+      },
+      "u": {
+        "to": "you",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "r": {
+        "to": "are",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "ur": {
+        "to": "your",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "pls": {
+        "to": "please",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "plz": {
+        "to": "please",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "thx": {
+        "to": "thanks",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "wanna": {
+        "to": "want to",
+        "note": "\"wanna\" is spoken English; write \"want to\"."
+      }
+    },
+    "patterns": [
+      {
+        "find": "can i has",
+        "replace": "can I have",
+        "note": "After \"can\", use the base form: can I have."
+      },
+      {
+        "find": "i has",
+        "replace": "I have",
+        "note": "I have, you have; only he, she and it take \"has\"."
+      },
+      {
+        "find": "he have",
+        "replace": "he has",
+        "note": "He, she and it take \"has\"."
+      },
+      {
+        "find": "she have",
+        "replace": "she has",
+        "note": "He, she and it take \"has\"."
+      },
+      {
+        "find": "it have",
+        "replace": "it has",
+        "note": "He, she and it take \"has\"."
+      },
+      {
+        "find": "i am agree",
+        "replace": "I agree",
+        "note": "\"Agree\" is a verb: I agree (not I am agree)."
+      },
+      {
+        "find": "i not *",
+        "replace": "I don't *",
+        "note": "Make a negative with don't: I don't understand."
+      },
+      {
+        "find": "how i *",
+        "replace": "how do I *",
+        "note": "Questions need \"do\": How do I get there?"
+      },
+      {
+        "find": "where i can",
+        "replace": "where can I",
+        "note": "In a question, the verb comes first: Where can I...?"
+      },
+      {
+        "find": "what you name",
+        "replace": "what's your name",
+        "note": "What's your name? (your = belonging to you)."
+      },
+      {
+        "find": "what is you name",
+        "replace": "what is your name",
+        "note": "your = belonging to you; you = the person."
+      },
+      {
+        "find": "what is cost",
+        "replace": "what does it cost",
+        "note": "Questions need \"does\": What does it cost?"
+      },
+      {
+        "find": "how much it cost",
+        "replace": "how much does it cost",
+        "note": "Questions need \"does\": How much does it cost?"
+      },
+      {
+        "find": "^ you have",
+        "replace": "do you have",
+        "question": true,
+        "note": "Questions need \"do\": Do you have...?"
+      },
+      {
+        "find": "^ you sell",
+        "replace": "do you sell",
+        "question": true,
+        "note": "Questions need \"do\": Do you sell...?"
+      },
+      {
+        "find": "want go",
+        "replace": "want to go",
+        "note": "want to + verb: I want to go."
+      },
+      {
+        "find": "i search",
+        "replace": "I'm looking for",
+        "note": "In a shop you are \"looking for\" something; \"search\" is for something hidden."
+      },
+      {
+        "find": "more slow",
+        "replace": "more slowly",
+        "note": "How you speak: slowly (an adverb)."
+      },
+      {
+        "find": "more cheap",
+        "replace": "cheaper",
+        "note": "Short adjectives add -er: cheaper, bigger."
+      },
+      {
+        "find": "when train",
+        "replace": "when does the train",
+        "note": "Questions need \"does\": When does the train leave?"
+      },
+      {
+        "find": "to beach",
+        "replace": "to the beach",
+        "note": "Places like these take \"the\": the beach, the station."
+      },
+      {
+        "find": "to station",
+        "replace": "to the station",
+        "note": "Places like these take \"the\": the beach, the station."
+      }
+    ]
   }
 }

@@ -10,6 +10,7 @@
 import { pipeline } from '@huggingface/transformers';
 import fs from 'node:fs';
 import { decide, decodeVector, exactMatch, handledBy, hybridRank, keywordRank } from '../js/matcher.js';
+import { createCorrector } from '../js/corrector.js';
 
 const root = new URL('..', import.meta.url);
 const read = (p) => JSON.parse(fs.readFileSync(new URL(p, root), 'utf8'));
@@ -25,7 +26,9 @@ for (const lang of Object.keys(config.models)) {
   const examples = read(`data/vectors/${lang}.json`).items.map((it) => ({ ...it, vec: decodeVector(it.vec) }));
   const embed = await pipeline('feature-extraction', model.id, { dtype: config.dtype });
   const score = { emb: 0, direct: 0, kw: 0 };
-  for (const [text, npc, want] of cases[lang]) {
+  const corrector = createCorrector(data);
+  for (const [typed, npc, want] of cases[lang]) {
+    const text = corrector.correct(typed).text;   // the game matches on the corrected sentence
     const ctx = { handled: handledBy(data, npc), bonus: config.contextBonus };
     const exact = exactMatch(text, examples);
     const vec = (await embed(text, { pooling: 'mean', normalize: true })).data;

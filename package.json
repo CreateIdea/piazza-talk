@@ -1,1 +1,14 @@
-{ "name": "piazza-talk", "private": true, "type": "module", "scripts": { "vectors": "node tools/build-vectors.mjs", "eval": "node tools/eval.mjs" }, "devDependencies": { "@huggingface/transformers": "3.7.6" } }
+{
+  "name": "piazza-talk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vectors": "node tools/build-vectors.mjs",
+    "eval": "node tools/eval.mjs",
+    "test": "node tools/test-corrector.mjs",
+    "corrections": "node tools/correct-data.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "3.7.6"
+  }
+}

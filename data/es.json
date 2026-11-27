@@ -754,5 +754,357 @@
       "la bicicleta",
       "the bicycle"
     ]
+  },
+  "correct": {
+    "vocab": "a al algo alguien allí aquí ahí amigo amiga ahora agua adiós ayuda ayudar ayudo ayer bien bueno buena buenos buenas baño barato barata barraquito billete bocadillo cada café calle cama caro cara carta cartera casa caliente cerca cerveza chocolate claro coche comer comprar compro compra con contigo cortado cosa costa cuesta cuál cuándo cuánto cuánta cómo dar de del decir derecha desayuno después día días dinero dónde dos dulce el él ella ellos en encima entonces es esa ese eso esta este esto está están estación estoy estás euro favor fin fuente gato gracias grande gusta gustaría hablar hace hacer hambre hasta hay hola hora hoy idea ida ir izquierda la las le leche lejos libre llamo llamas llama llevar llevo lo los luego mañana mar más me mesa mi mí mucho mucha muchas muchos muy nada necesito ni no noche nombre nos nosotros nuevo nunca o otra otro pagar pago pan para parada pasa pequeño perdón perdona pero perro plaza playa poco poder por porque porfa precio primero próximo pueblo puede puedes puedo pues que qué quería querer quiero quién rápido retraso salir sale salida se sed sí si siempre siento silla sillón sin sobre sofá solo son soy su sus también tarde tarjeta te té tenemos tener tengo tenéis tiene tienes tienda tiempo todo todos tomar trabajar trabajo tren tres tu tú un una uno unos usted vale vamos vaso venir ver verde azul rojo blanco negro vez viaje vino voy vuelta y ya yo zumo andén bastante bienvenido bonito cansado cansada comprendo entiendo cruasán dame cuenta servicio terraza lámpara armario mueble muebles dormir semana gente señor señora marina expreso capuchino tostada galleta postre menú efectivo cambio ok oye guay genial perfecto encantado sacar limpiar podría podemos sabe sabes sé mismo así acuerdo cosas favor ninguno algún alguna gusto gustan pido pides pone pones ponme quisiera tomas tomamos queremos quieres quiere vas va vamos van tenemos tienen hago haces hacemos puedo puedes pueden digo dices dice sé sabemos vengo vienes viene salgo sales llega llegan necesitas necesita compras compran pagas paga vivo vives vive hablo hablas habla como comes come bebo bebes bebe busco buscas busca miro miras mira llamo encanta gracias hermano hermana madre padre hijo hija niño niña hotel museo ciudad mundo ahora momento minuto rato aquí allá cerca lejos encima debajo dentro fuera mañana porfavor",
+    "keepAccentless": [
+      "esta",
+      "estas",
+      "este",
+      "estos",
+      "el",
+      "tu",
+      "mi",
+      "si",
+      "se",
+      "te",
+      "de",
+      "mas",
+      "solo",
+      "que",
+      "como",
+      "donde",
+      "cuando",
+      "cuanto",
+      "quien",
+      "cual",
+      "aun",
+      "ano",
+      "compro",
+      "pago",
+      "llego",
+      "hable",
+      "tomo",
+      "saco",
+      "llevo",
+      "ayudo"
+    ],
+    "fixes": {
+      "q": {
+        "to": "que",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "k": {
+        "to": "que",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "xq": {
+        "to": "porque",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "pq": {
+        "to": "porque",
+        "note": "Chat style; in a sentence, write it out."
+      },
+      "tb": {
+        "to": "también",
+        "note": "Chat style; in a sentence, write it out."
+      }
+    },
+    "infinitives": true,
+    "yes": {
+      "from": "si",
+      "to": "sí",
+      "before": [
+        "claro",
+        "gracias",
+        "vale",
+        "por",
+        "perfecto",
+        "senor",
+        "senora",
+        "eso",
+        "exacto",
+        "quiero",
+        "porfa"
+      ],
+      "note": "sí (yes) has an accent; si without one means if."
+    },
+    "notImplicit": [
+      "como"
+    ],
+    "queQuestionNext": [
+      "tal",
+      "precio",
+      "hora",
+      "es",
+      "hay",
+      "tienes",
+      "teneis",
+      "tiene",
+      "quieres",
+      "puedo",
+      "anden",
+      "haces",
+      "pasa",
+      "cuesta",
+      "vale",
+      "tren",
+      "dia"
+    ],
+    "questionPrepositions": [
+      "de",
+      "a",
+      "en",
+      "por",
+      "para",
+      "con",
+      "desde",
+      "hasta"
+    ],
+    "questionWords": {
+      "que": "qué",
+      "como": "cómo",
+      "donde": "dónde",
+      "adonde": "adónde",
+      "cuanto": "cuánto",
+      "cuanta": "cuánta",
+      "cuantos": "cuántos",
+      "cuantas": "cuántas",
+      "cuando": "cuándo",
+      "quien": "quién",
+      "quienes": "quiénes",
+      "cual": "cuál",
+      "cuales": "cuáles"
+    },
+    "questionNote": "Spanish questions also open with ¿: ¿Cuánto cuesta?",
+    "questionAccentNote": "Question words take an accent: qué, cómo, dónde, cuánto, cuándo.",
+    "genderNote": "{noun}: {the} {noun}, {a} {noun}.",
+    "genders": {
+      "cafe": [
+        "café",
+        "m"
+      ],
+      "chocolate": [
+        "chocolate",
+        "m"
+      ],
+      "cortado": [
+        "cortado",
+        "m"
+      ],
+      "capuchino": [
+        "capuchino",
+        "m"
+      ],
+      "cruasan": [
+        "cruasán",
+        "m"
+      ],
+      "sofa": [
+        "sofá",
+        "m"
+      ],
+      "billete": [
+        "billete",
+        "m"
+      ],
+      "tren": [
+        "tren",
+        "m"
+      ],
+      "bano": [
+        "baño",
+        "m"
+      ],
+      "dinero": [
+        "dinero",
+        "m"
+      ],
+      "anden": [
+        "andén",
+        "m"
+      ],
+      "cama": [
+        "cama",
+        "f"
+      ],
+      "mesa": [
+        "mesa",
+        "f"
+      ],
+      "silla": [
+        "silla",
+        "f"
+      ],
+      "lampara": [
+        "lámpara",
+        "f"
+      ],
+      "playa": [
+        "playa",
+        "f"
+      ],
+      "estacion": [
+        "estación",
+        "f"
+      ],
+      "tienda": [
+        "tienda",
+        "f"
+      ],
+      "plaza": [
+        "plaza",
+        "f"
+      ],
+      "cartera": [
+        "cartera",
+        "f"
+      ],
+      "tarjeta": [
+        "tarjeta",
+        "f"
+      ],
+      "fuente": [
+        "fuente",
+        "f"
+      ],
+      "leche": [
+        "leche",
+        "f"
+      ]
+    },
+    "patterns": [
+      {
+        "find": "puedes hacer para ti",
+        "replace": "puedo hacer por ti",
+        "note": "puedo = I can, puedes = you can. Hacer algo por alguien = do something for someone."
+      },
+      {
+        "find": "puedes hacer por ti",
+        "replace": "puedo hacer por ti",
+        "note": "puedo = I can, puedes = you can."
+      },
+      {
+        "find": "para ti por",
+        "replace": "por ti para",
+        "note": "por ti = for you (for your sake); para + verb = in order to."
+      },
+      {
+        "find": "por ~inf",
+        "replace": "para ~inf",
+        "note": "para + verb = in order to: para pagar, para comprar."
+      },
+      {
+        "find": "yo gusto",
+        "replace": "me gusta",
+        "note": "gustar works the other way round: me gusta = it pleases me."
+      },
+      {
+        "find": "yo gusta",
+        "replace": "me gusta",
+        "note": "gustar works the other way round: me gusta = it pleases me."
+      },
+      {
+        "find": "soy de acuerdo",
+        "replace": "estoy de acuerdo",
+        "note": "estar de acuerdo = to agree."
+      },
+      {
+        "find": "soy bien",
+        "replace": "estoy bien",
+        "note": "estar for how you are: estoy bien, estoy cansado."
+      },
+      {
+        "find": "soy cansado",
+        "replace": "estoy cansado",
+        "note": "estar for how you are: estoy bien, estoy cansado."
+      },
+      {
+        "find": "soy cansada",
+        "replace": "estoy cansada",
+        "note": "estar for how you are: estoy bien, estoy cansada."
+      },
+      {
+        "find": "estoy hambre",
+        "replace": "tengo hambre",
+        "note": "Hunger and thirst use tener: tengo hambre, tengo sed."
+      },
+      {
+        "find": "donde es",
+        "replace": "dónde está",
+        "note": "estar for where something is: ¿Dónde está?"
+      },
+      {
+        "find": "donde esta",
+        "replace": "dónde está",
+        "note": "está (is) has an accent; esta without one means this."
+      },
+      {
+        "find": "donde estan",
+        "replace": "dónde están",
+        "note": "están (are) has an accent."
+      },
+      {
+        "find": "tal estas",
+        "replace": "tal estás",
+        "note": "estás (you are) has an accent; estas without one means these."
+      },
+      {
+        "find": "como estas",
+        "replace": "cómo estás",
+        "note": "estás (you are) has an accent; estas without one means these."
+      },
+      {
+        "find": "como esta",
+        "replace": "cómo está",
+        "note": "está (is) has an accent; esta without one means this."
+      },
+      {
+        "find": "mucho gracias",
+        "replace": "muchas gracias",
+        "note": "\"gracias\" is feminine plural: muchas gracias."
+      },
+      {
+        "find": "muchos gracias",
+        "replace": "muchas gracias",
+        "note": "\"gracias\" is feminine plural: muchas gracias."
+      },
+      {
+        "find": "buenos tardes",
+        "replace": "buenas tardes",
+        "note": "buenas tardes, buenas noches, but buenos días."
+      },
+      {
+        "find": "buenos noches",
+        "replace": "buenas noches",
+        "note": "buenas tardes, buenas noches, but buenos días."
+      },
+      {
+        "find": "buenas dias",
+        "replace": "buenos días",
+        "note": "buenas tardes, buenas noches, but buenos días."
+      },
+      {
+        "find": "como tu llamas",
+        "replace": "cómo te llamas",
+        "note": "llamarse: me llamo, te llamas (te, not tu)."
+      },
+      {
+        "find": "como se llamas",
+        "replace": "cómo te llamas",
+        "note": "llamarse: me llamo, te llamas, se llama."
+      },
+      {
+        "find": "a el",
+        "replace": "al",
+        "note": "a + el = al."
+      },
+      {
+        "find": "de el",
+        "replace": "del",
+        "note": "de + el = del."
+      }
+    ]
   }
 }
